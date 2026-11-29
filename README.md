@@ -105,12 +105,12 @@ Router selalu memanggil `views/header.php` sebelum isi halaman dan `views/footer
 
 `config/bootstrap.php` memuat `helpers/functions.php` satu kali menggunakan `require_once`. Halaman Utilitas menampilkan contoh hasil function.
 
-| Function | Kegunaan | Contoh hasil |
-|---|---|---|
-| `formatRupiah($angka)` | Memformat angka ke Rupiah | `formatRupiah(150000)` → `Rp 150.000` |
-| `hitungDiskon($harga, $persen)` | Menghitung nilai diskon | Harga Rp 200.000, diskon 15% → Rp 30.000 |
-| `validasiEmail($email)` | Memeriksa format email | Menghasilkan `true` atau `false` |
-| `ringkasTeks($teks, $batas)` | Membatasi panjang teks | Teks panjang dipotong dengan elipsis |
+| Function                        | Kegunaan                  | Contoh hasil                             |
+| ------------------------------- | ------------------------- | ---------------------------------------- |
+| `formatRupiah($angka)`          | Memformat angka ke Rupiah | `formatRupiah(150000)` → `Rp 150.000`    |
+| `hitungDiskon($harga, $persen)` | Menghitung nilai diskon   | Harga Rp 200.000, diskon 15% → Rp 30.000 |
+| `validasiEmail($email)`         | Memeriksa format email    | Menghasilkan `true` atau `false`         |
+| `ringkasTeks($teks, $batas)`    | Membatasi panjang teks    | Teks panjang dipotong dengan elipsis     |
 
 **Slot screenshot:** `screenshots/06a-library-function.png` — kartu function pada halaman Utilitas.
 
@@ -202,20 +202,20 @@ Ganti nilai demo sebelum aplikasi dipakai pada server lain.
 
 ## Daftar Rute
 
-| URL ringkas | Fungsi | Akses |
-|---|---|---|
-| `/` | Dashboard | Publik |
-| `/profil` | Tentang aplikasi | Publik |
-| `/kontak` | Form kontak dengan validasi email | Publik |
-| `/functions` | Contoh library dan latihan function | Publik |
-| `/latihan/include` | Demo `include` | Publik |
-| `/latihan/require` | Demo `require` | Publik |
-| `/auth/login` | Login | Publik |
-| `/barang/list` | Daftar barang | Login |
-| `/barang/add` | Tambah barang | Login |
-| `/barang/edit?id=1` | Ubah barang berdasar ID | Login |
-| `/barang/delete?id=1` | Konfirmasi/hapus barang | Login |
-| `/auth/logout` | Keluar dari aplikasi melalui POST | Login |
+| URL ringkas           | Fungsi                              | Akses  |
+| --------------------- | ----------------------------------- | ------ |
+| `/`                   | Dashboard                           | Publik |
+| `/profil`             | Tentang aplikasi                    | Publik |
+| `/kontak`             | Form kontak dengan validasi email   | Publik |
+| `/functions`          | Contoh library dan latihan function | Publik |
+| `/latihan/include`    | Demo `include`                      | Publik |
+| `/latihan/require`    | Demo `require`                      | Publik |
+| `/auth/login`         | Login                               | Publik |
+| `/barang/list`        | Daftar barang                       | Login  |
+| `/barang/add`         | Tambah barang                       | Login  |
+| `/barang/edit?id=1`   | Ubah barang berdasar ID             | Login  |
+| `/barang/delete?id=1` | Konfirmasi/hapus barang             | Login  |
+| `/auth/logout`        | Keluar dari aplikasi melalui POST   | Login  |
 
 Jika rewrite belum aktif, router juga menerima query seperti `index.php?page=profil` dan `index.php?page=barang/list`.
 
@@ -230,23 +230,10 @@ Jika rewrite belum aktif, router juga menerima query seperti `index.php?page=pro
 
 ## Kendala Umum
 
-| Kendala | Solusi |
-|---|---|
-| Koneksi database gagal | Pastikan MySQL hidup, impor `database.sql`, lalu periksa `config/app.php`. |
-| URL ringkas menghasilkan 404 Apache | Aktifkan `mod_rewrite`, izinkan `.htaccess`, dan periksa `RewriteBase`. |
-| Function dideklarasikan berulang | Pastikan bootstrap memakai `require_once` untuk library. |
-| Rute barang kembali ke Login | Masuk melalui `/auth/login`; sesi mungkin belum ada atau sudah berakhir. |
-| Gambar tidak dapat diunggah | Gunakan JPG, PNG, atau WebP dengan ukuran maksimal 2 MB. |
-
-## Pemetaan Rubrik
-
-| Aspek penilaian | Implementasi |
-|---|---|
-| Modularisasi template | `views/header.php`, `views/footer.php`, halaman, dan partial form |
-| Penggunaan function | `helpers/functions.php` dan halaman Utilitas |
-| Struktur direktori | Folder `config`, `helpers`, `views`, `modules`, dan `assets` |
-| Routing | Whitelist pada `index.php`, halaman 404, dan rewrite `.htaccess` |
-| Integrasi CRUD | `modules/barang/` dengan koneksi database bersama |
-| Dokumentasi | README, slot screenshot tiap langkah, serta laporan praktikum menyusul |
-
-Laporan praktikum disusun setelah screenshot hasil aplikasi tersedia. Repository praktikum dapat diberi nama `Lab9Web`; lengkapi screenshot dan dokumen laporan sebelum mengumpulkan tautan repository melalui e-learning.
+| Kendala                             | Solusi                                                                     |
+| ----------------------------------- | -------------------------------------------------------------------------- |
+| Koneksi database gagal              | Pastikan MySQL hidup, impor `database.sql`, lalu periksa `config/app.php`. |
+| URL ringkas menghasilkan 404 Apache | Aktifkan `mod_rewrite`, izinkan `.htaccess`, dan periksa `RewriteBase`.    |
+| Function dideklarasikan berulang    | Pastikan bootstrap memakai `require_once` untuk library.                   |
+| Rute barang kembali ke Login        | Masuk melalui `/auth/login`; sesi mungkin belum ada atau sudah berakhir.   |
+| Gambar tidak dapat diunggah         | Gunakan JPG, PNG, atau WebP dengan ukuran maksimal 2 MB.                   |
