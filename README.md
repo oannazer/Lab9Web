@@ -52,7 +52,7 @@ lab9web_php_modular/
 
 Folder `config` menyimpan pengaturan aplikasi dan koneksi. Folder `helpers` menyimpan function umum. Folder `views` menyimpan halaman dan template. Folder `modules` menyimpan fitur latihan, login, dan barang.
 
-![Struktur folder modular Lab 9](screenshots/01-struktur-project.png)
+![Struktur folder modular Lab 9](screenshots/01-struktur-project.jpg)
 
 ### 2. Memuat file menggunakan include
 
@@ -66,9 +66,9 @@ echo 'Sesudah include';
 
 Uji tautan file tersedia dan file hilang. Ketika file tidak ditemukan, `include` memberikan peringatan, tetapi program setelah pemanggilan tetap berjalan.
 
-![Include berhasil memuat file](screenshots/02a-include-tersedia.png)
+![Include berhasil memuat file](screenshots/02a-include-tersedia.jpg)
 
-![Include saat file tidak ditemukan](screenshots/02b-include-hilang.png)
+![Include saat file tidak ditemukan](screenshots/02b-include-hilang.jpg)
 
 ### 3. Memuat file menggunakan require
 
@@ -82,9 +82,9 @@ echo 'Sesudah require';
 
 Jika file tidak ditemukan, `require` menghentikan eksekusi halaman. Bandingkan hasilnya dengan percobaan `include` pada langkah sebelumnya.
 
-![Require berhasil memuat file](screenshots/03a-require-tersedia.png)
+![Require berhasil memuat file](screenshots/03a-require-tersedia.jpg)
 
-![Require saat file tidak ditemukan](screenshots/03b-require-hilang.png)
+![Require saat file tidak ditemukan](screenshots/03b-require-hilang.jpg)
 
 ### 4. Membuat template header dan footer
 
@@ -92,11 +92,11 @@ Pisahkan bagian halaman yang sama ke `views/header.php` dan `views/footer.php`. 
 
 Navigasi utama berisi Dashboard, Barang, Utilitas, Tentang, dan Kontak. Header menggunakan `position: sticky` dan `top: 0` agar tetap berada di atas saat halaman digulir.
 
-![Dashboard menggunakan template bersama](screenshots/04a-template-dashboard.png)
+![Dashboard menggunakan template bersama](screenshots/04a-template-dashboard.jpg)
 
-![Halaman Tentang dan Kontak menggunakan template yang sama](screenshots/04b-template-halaman.png)
+![Halaman Tentang dan Kontak menggunakan template yang sama](screenshots/04b-template-halaman.jpg)
 
-![Navigasi tetap di atas saat halaman digulir](screenshots/04c-header-sticky.png)
+![Navigasi tetap di atas saat halaman digulir](screenshots/04c-header-sticky.jpg)
 
 ### 5. Membuat library function
 
@@ -109,9 +109,9 @@ Pindahkan function umum ke `helpers/functions.php`. Muat library dari `config/bo
 | `validasiEmail($email)`         | Memeriksa format alamat email         | Menghasilkan nilai benar atau salah              |
 | `ringkasTeks($teks, $batas)`    | Membatasi panjang teks                | Teks panjang dipotong sesuai batas               |
 
-![Library function pada halaman Utilitas](screenshots/05a-library-function.png)
+![Library function pada halaman Utilitas](screenshots/05a-library-function.jpg)
 
-![Pemeriksaan email valid dan tidak valid](screenshots/05b-validasi-email.png)
+![Pemeriksaan email valid dan tidak valid](screenshots/05b-validasi-email.jpg)
 
 ### 6. Mengerjakan latihan function
 
@@ -126,11 +126,11 @@ function konversiCelciusKeFahrenheit(float|int $celsius): float
 
 Function `tentukanStatusNilai()` menentukan predikat berdasarkan nilai. Function `hitungTotal()` mengalikan harga dengan jumlah. Dengan meletakkan rumus di helper, halaman dapat menggunakan hasilnya tanpa menulis ulang proses.
 
-![Hasil konversi suhu](screenshots/06a-konversi-suhu.png)
+![Hasil konversi suhu](screenshots/06a-konversi-suhu.jpg)
 
-![Hasil penentuan status nilai](screenshots/06b-status-nilai.png)
+![Hasil penentuan status nilai](screenshots/06b-status-nilai.jpg)
 
-![Hasil penghitungan total](screenshots/06c-hitung-total.png)
+![Hasil penghitungan total](screenshots/06c-hitung-total.jpg)
 
 ### 7. Membuat router dan halaman 404
 
@@ -146,9 +146,9 @@ $routes = [
 
 Nilai URL tidak digunakan langsung sebagai alamat file. Cara ini membatasi halaman yang dapat dimuat oleh router.
 
-![Halaman dapat dibuka melalui router](screenshots/07a-router-valid.png)
+![Halaman dapat dibuka melalui router](screenshots/07a-router-valid.jpg)
 
-![Halaman 404 untuk rute yang tidak tersedia](screenshots/07b-router-404.png)
+![Halaman 404 untuk rute yang tidak tersedia](screenshots/07b-router-404.jpg)
 
 ### 8. Memindahkan koneksi lama ke konfigurasi modular
 
@@ -156,7 +156,7 @@ Pindahkan pengaturan koneksi yang sudah digunakan di Praktikum 8 ke `config/app.
 
 Langkah ini hanya menata lokasi kode koneksi. Database dan tabel tidak dibuat ulang. Pertahankan pengaturan database yang sudah digunakan pada Praktikum 8.
 
-![Pengaturan koneksi terpisah dari file halaman](screenshots/08-koneksi-modular.png)
+![Pengaturan koneksi terpisah dari file halaman](screenshots/08-koneksi-modular.jpg)
 
 ### 9. Memindahkan CRUD Praktikum 8 ke modul barang
 
@@ -164,9 +164,9 @@ Pindahkan file daftar, tambah, ubah, dan hapus dari Praktikum 8 ke `modules/bara
 
 Perilaku CRUD dan isi database tetap mengikuti Praktikum 8. Fokus langkah ini adalah memisahkan file dan menggunakan komponen bersama, bukan mengulang pembuatan database atau penjelasan operasi CRUD.
 
-![Daftar barang dimuat sebagai modul](screenshots/09a-modul-barang.png)
+![Daftar barang dimuat sebagai modul](screenshots/09a-modul-barang.jpg)
 
-![Form tambah dan ubah menggunakan partial bersama](screenshots/09b-form-modular.png)
+![Form tambah dan ubah menggunakan partial bersama](screenshots/09b-form-modular.jpg)
 
 ### 10. Menambahkan login dan pembatasan akses
 
@@ -174,9 +174,9 @@ Halaman login berada di `modules/auth/login.php`. Router memeriksa sesi sebelum 
 
 Akun demo praktikum di `config/app.php` adalah `admin` dengan kata sandi `lab9admin`.
 
-![Halaman login](screenshots/10a-login.png)
+![Halaman login](screenshots/10a-login.jpg)
 
-![Halaman barang meminta login sebelum dibuka](screenshots/10b-akses-login.png)
+![Halaman barang meminta login sebelum dibuka](screenshots/10b-akses-login.jpg)
 
 ### 11. Mengerjakan tantangan mandiri
 
@@ -190,11 +190,11 @@ Terapkan fitur tambahan berikut pada aplikasi modular.
 | URL rewrite        | `.htaccess` meneruskan URL ringkas ke router di `index.php`.                    |
 | Tampilan responsif | CSS menyesuaikan navigasi, kartu, tabel, dan form untuk layar kecil.            |
 
-![Menu aktif dan pesan status](screenshots/11a-menu-flash.png)
+![Menu aktif dan pesan status](screenshots/11a-menu-flash.jpg)
 
-![Halaman menggunakan URL ringkas](screenshots/11b-url-rewrite.png)
+![Halaman menggunakan URL ringkas](screenshots/11b-url-rewrite.jpg)
 
-![Tampilan aplikasi pada layar mobile](screenshots/11c-tampilan-mobile.png)
+![Tampilan aplikasi pada layar mobile](screenshots/11c-tampilan-mobile.jpg)
 
 ## Daftar Rute
 
@@ -223,3 +223,4 @@ Jika URL rewrite belum aktif, router dapat dipanggil menggunakan bentuk `index.p
 | URL ringkas tidak terbuka              | Pastikan `mod_rewrite` aktif, `.htaccess` diizinkan, dan `RewriteBase` sesuai nama folder. |
 | Function terdefinisi lebih dari sekali | Muat library dengan `require_once` dari bootstrap.                                         |
 | Halaman Barang kembali ke Login        | Login kembali karena sesi mungkin sudah berakhir.                                          |
+
