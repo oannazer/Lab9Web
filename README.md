@@ -1,155 +1,144 @@
-# Lab 9 — PHP Modular
+# Langkah Praktikum 9 - PHP Modular
 
-RuangStok adalah aplikasi inventaris sederhana yang dibangun sebagai proyek Praktikum 9. Aplikasi menyatukan latihan pemuatan file PHP, template halaman, library function, routing whitelist, CRUD Praktikum 8, dan tantangan mandiri dalam satu pengalaman web. Struktur dan fitur tetap menunjukkan materi modularisasi dari Modul 9.
+**Nama:** Oan Najmi Zertho  
+**NIM/Kelas:** 321510027 / I.25.3A  
+**Prodi:** Teknik Informatika  
+**Mata Kuliah:** Pemrograman Web  
+**Dosen:** Agung Nugroho S.Kom, M.Kom
 
-> **Catatan screenshot:** folder `screenshots/` disiapkan untuk bukti praktik. Slot nama gambar di bawah ini akan diisi setelah screenshot aplikasi diambil; saat ini README belum mengklaim screenshot sudah tersedia.
+## Prasyarat
 
-## Persiapan
+Praktikum ini melanjutkan project Praktikum 8. Persiapan XAMPP, database `latihan1`, tabel `data_barang`, dan data awal mengikuti README Praktikum 8. Langkah tersebut tidak diulang di sini. Gunakan database dan data barang yang sudah disiapkan sebelumnya.
 
-### Kebutuhan
+## Tujuan Praktikum
 
-- XAMPP dengan Apache dan MySQL aktif.
-- PHP 8.1+ dengan ekstensi `mysqli` dan `fileinfo`.
-- Browser dan editor kode.
-- Apache mengizinkan `.htaccess` dan `mod_rewrite` agar URL ringkas berfungsi.
+1. Memahami pemanggilan file menggunakan `include`, `require`, dan `require_once`.
+2. Memisahkan template dan halaman ke dalam file yang terstruktur.
+3. Membuat library function yang dapat digunakan ulang.
+4. Membuat router dengan daftar rute yang diizinkan.
+5. Memindahkan project CRUD Praktikum 8 ke dalam struktur modular.
+6. Menerapkan menu aktif, pesan status, pembatasan login, dan URL rewrite.
 
-### 1. Menyiapkan database
+## Langkah Kerja
 
-1. Buka XAMPP Control Panel, lalu jalankan Apache dan MySQL.
-2. Buka `http://localhost/phpmyadmin/`.
-3. Pilih tab **SQL**, lalu jalankan isi file `database.sql`.
-4. Script membuat database `latihan1`, tabel `data_barang`, dan tiga data contoh jika nama data tersebut belum ada.
-5. Periksa `config/app.php` jika nama pengguna atau kata sandi MySQL lokal berbeda dari konfigurasi XAMPP standar (`root` tanpa kata sandi).
+### 1. Menyiapkan struktur project modular
 
-**Slot screenshot:** `screenshots/01-database-latihan1.png` — database dan tabel `data_barang` terlihat di phpMyAdmin.
-
-### 2. Menyiapkan folder project
-
-Simpan folder project dengan nama `lab9web_php_modular` di `C:\xampp\htdocs`. Pastikan `RewriteBase` di `.htaccess` berisi `/lab9web_php_modular/`. Buka `http://localhost/lab9web_php_modular/`.
-
-**Slot screenshot:** `screenshots/02-struktur-project.png` — struktur folder project di editor atau File Explorer.
-
-### Struktur direktori
+Gunakan database dan project Praktikum 8 yang sudah tersedia sebagai dasar. Siapkan folder project Lab 9 bernama `lab9web_php_modular` di `C:\xampp\htdocs`, lalu susun file program ke dalam folder konfigurasi, helper, halaman, modul, dan aset.
 
 ```text
 lab9web_php_modular/
-├── .htaccess
-├── database.sql
-├── index.php
-├── config/
-│   ├── app.php
-│   ├── bootstrap.php
-│   └── database.php
-├── helpers/
-│   └── functions.php
-├── views/
-│   ├── header.php
-│   ├── footer.php
-│   ├── home.php
-│   ├── profil.php
-│   ├── kontak.php
-│   ├── functions-demo.php
-│   ├── 404.php
-│   └── partials/product-form.php
-├── modules/
-│   ├── latihan/
-│   │   ├── pesan.php
-│   │   ├── include-demo.php
-│   │   └── require-demo.php
-│   ├── auth/login.php
-│   └── barang/{list,add,edit,delete}.php
-├── assets/css/style.css
-├── uploads/
-└── screenshots/
+|-- .htaccess
+|-- database.sql
+|-- index.php
+|-- config/
+|   |-- app.php
+|   |-- bootstrap.php
+|   |-- database.php
+|-- helpers/
+|   |-- functions.php
+|-- views/
+|   |-- header.php
+|   |-- footer.php
+|   |-- home.php
+|   |-- profil.php
+|   |-- kontak.php
+|   |-- functions-demo.php
+|   |-- 404.php
+|   |-- partials/product-form.php
+|-- modules/
+|   |-- latihan/
+|   |-- auth/
+|   |-- barang/
+|-- assets/css/style.css
+|-- uploads/
+|-- screenshots/
 ```
 
-## Langkah Praktik
+Folder `config` menyimpan pengaturan aplikasi dan koneksi. Folder `helpers` menyimpan function umum. Folder `views` menyimpan halaman dan template. Folder `modules` menyimpan fitur latihan, login, dan barang.
 
-### A. Memuat file dengan `include`
+![Struktur folder modular Lab 9](screenshots/01-struktur-project.png)
 
-Halaman `/latihan/include` memuat `modules/latihan/pesan.php`. Tautan **Uji file tersedia** menunjukkan isi file. Tautan **Uji file hilang** sengaja menunjuk nama file yang tidak ada: PHP memberi peringatan `include`, tetapi instruksi sesudah pemanggilan masih berjalan.
+### 2. Memuat file menggunakan include
 
-Potongan utama:
+Buat file `modules/latihan/pesan.php` untuk menampilkan sebuah pesan. Halaman `include-demo.php` memuat file tersebut menggunakan `include`.
 
 ```php
-$filePesan = isset($_GET['missing'])
-    ? __DIR__ . '/pesan-tidak-ada.php'
-    : __DIR__ . '/pesan.php';
+$filePesan = __DIR__ . '/pesan.php';
 include $filePesan;
 echo 'Sesudah include';
 ```
 
-**Slot screenshot:** `screenshots/03a-include-file-tersedia.png` — isi `pesan.php` berhasil dimuat.
+Uji tautan file tersedia dan file hilang. Ketika file tidak ditemukan, `include` memberikan peringatan, tetapi program setelah pemanggilan tetap berjalan.
 
-**Slot screenshot:** `screenshots/03b-include-file-hilang.png` — peringatan file hilang dan teks sesudah `include` tetap tampil.
+![Include berhasil memuat file](screenshots/02a-include-tersedia.png)
 
-### B. Memuat file dengan `require`
+![Include saat file tidak ditemukan](screenshots/02b-include-hilang.png)
 
-Halaman `/latihan/require` memakai file contoh yang sama tetapi dengan `require`. Saat file tersedia, isi berhasil ditampilkan. Saat file tidak ditemukan, PHP menghasilkan error dan menghentikan eksekusi, sehingga teks sesudah `require` tidak tampil. Tautan file hilang disediakan untuk demonstrasi materi.
+### 3. Memuat file menggunakan require
 
-**Slot screenshot:** `screenshots/04a-require-file-tersedia.png` — isi file berhasil dimuat dengan `require`.
+Gunakan file pesan yang sama, tetapi muat dari `require-demo.php` memakai `require`.
 
-**Slot screenshot:** `screenshots/04b-require-file-hilang.png` — demonstrasi kegagalan pemuatan `require`.
+```php
+$filePesan = __DIR__ . '/pesan.php';
+require $filePesan;
+echo 'Sesudah require';
+```
 
-### C. Template halaman bersama
+Jika file tidak ditemukan, `require` menghentikan eksekusi halaman. Bandingkan hasilnya dengan percobaan `include` pada langkah sebelumnya.
 
-Router selalu memanggil `views/header.php` sebelum isi halaman dan `views/footer.php` sesudahnya. Header menyediakan identitas, menu navigasi, status login, serta pesan flash; footer menutup layout. Konten Dashboard, Tentang, Kontak, Utilitas, dan modul barang dipisah ke file tersendiri. Header tetap menempel di atas saat halaman digulir menggunakan `position: sticky; top: 0`.
+![Require berhasil memuat file](screenshots/03a-require-tersedia.png)
 
-**Slot screenshot:** `screenshots/05a-template-dashboard.png` — Dashboard menggunakan header dan menu bersama.
+![Require saat file tidak ditemukan](screenshots/03b-require-hilang.png)
 
-**Slot screenshot:** `screenshots/05b-template-tentang-kontak.png` — halaman Tentang dan Kontak menggunakan layout yang sama.
+### 4. Membuat template header dan footer
 
-**Slot screenshot:** `screenshots/05c-header-sticky.png` — menu tetap menempel ketika halaman digulir.
+Pisahkan bagian halaman yang sama ke `views/header.php` dan `views/footer.php`. Header memuat awal dokumen HTML, nama aplikasi, navigasi, status login, dan pesan status. Footer menutup struktur halaman. Router memanggil kedua file ini untuk setiap halaman.
 
-### D. Library function
+Navigasi utama berisi Dashboard, Barang, Utilitas, Tentang, dan Kontak. Header menggunakan `position: sticky` dan `top: 0` agar tetap berada di atas saat halaman digulir.
 
-`config/bootstrap.php` memuat `helpers/functions.php` satu kali menggunakan `require_once`. Halaman Utilitas menampilkan contoh hasil function.
+![Dashboard menggunakan template bersama](screenshots/04a-template-dashboard.png)
 
-| Function                        | Kegunaan                  | Contoh hasil                             |
-| ------------------------------- | ------------------------- | ---------------------------------------- |
-| `formatRupiah($angka)`          | Memformat angka ke Rupiah | `formatRupiah(150000)` → `Rp 150.000`    |
-| `hitungDiskon($harga, $persen)` | Menghitung nilai diskon   | Harga Rp 200.000, diskon 15% → Rp 30.000 |
-| `validasiEmail($email)`         | Memeriksa format email    | Menghasilkan `true` atau `false`         |
-| `ringkasTeks($teks, $batas)`    | Membatasi panjang teks    | Teks panjang dipotong dengan elipsis     |
+![Halaman Tentang dan Kontak menggunakan template yang sama](screenshots/04b-template-halaman.png)
 
-**Slot screenshot:** `screenshots/06a-library-function.png` — kartu function pada halaman Utilitas.
+![Navigasi tetap di atas saat halaman digulir](screenshots/04c-header-sticky.png)
 
-**Slot screenshot:** `screenshots/06b-validasi-email.png` — contoh email valid dan tidak valid.
+### 5. Membuat library function
 
-### E. Latihan function
+Pindahkan function umum ke `helpers/functions.php`. Muat library dari `config/bootstrap.php` menggunakan `require_once` agar definisinya hanya dimuat sekali.
 
-Sebagai penerapan function yang dapat dipakai ulang, helper juga menyediakan tiga latihan tambahan berikut.
+| Function | Kegunaan | Contoh |
+|---|---|---|
+| `formatRupiah($angka)` | Menampilkan angka dalam format Rupiah | `formatRupiah(150000)` menghasilkan `Rp 150.000` |
+| `hitungDiskon($harga, $persen)` | Menghitung nilai diskon | Diskon 15 persen dari 200000 adalah 30000 |
+| `validasiEmail($email)` | Memeriksa format alamat email | Menghasilkan nilai benar atau salah |
+| `ringkasTeks($teks, $batas)` | Membatasi panjang teks | Teks panjang dipotong sesuai batas |
+
+![Library function pada halaman Utilitas](screenshots/05a-library-function.png)
+
+![Pemeriksaan email valid dan tidak valid](screenshots/05b-validasi-email.png)
+
+### 6. Mengerjakan latihan function
+
+Tambahkan function latihan pada file helper, lalu panggil dari halaman Utilitas. Contoh function konversi suhu:
 
 ```php
 function konversiCelciusKeFahrenheit(float|int $celsius): float
 {
     return ((float) $celsius * 9 / 5) + 32;
 }
-
-function tentukanStatusNilai(float|int $nilai): string
-{
-    // Mengembalikan predikat sesuai rentang nilai.
-}
-
-function hitungTotal(float|int $harga, int $jumlah): float
-{
-    return (float) $harga * max(0, $jumlah);
-}
 ```
 
-Halaman Utilitas memperlihatkan contoh konversi 25°C, predikat nilai 82, dan total tiga barang. Function didefinisikan di helper, lalu dipanggil dari halaman, sehingga rumus tidak perlu ditulis ulang di template.
+Function `tentukanStatusNilai()` menentukan predikat berdasarkan nilai. Function `hitungTotal()` mengalikan harga dengan jumlah. Dengan meletakkan rumus di helper, halaman dapat menggunakan hasilnya tanpa menulis ulang proses.
 
-**Slot screenshot:** `screenshots/07a-konversi-suhu.png` — hasil konversi Celcius ke Fahrenheit.
+![Hasil konversi suhu](screenshots/06a-konversi-suhu.png)
 
-**Slot screenshot:** `screenshots/07b-status-nilai.png` — hasil penentuan predikat.
+![Hasil penentuan status nilai](screenshots/06b-status-nilai.png)
 
-**Slot screenshot:** `screenshots/07c-hitung-total.png` — hasil perkalian harga dan jumlah.
+![Hasil penghitungan total](screenshots/06c-hitung-total.png)
 
-### F. Router dan halaman 404
+### 7. Membuat router dan halaman 404
 
-`index.php` memetakan nama rute ke file yang diizinkan dalam array `$routes`. Nilai URL tidak dipakai langsung sebagai path file. Rute yang tidak terdaftar mendapat status HTTP 404 dan menampilkan `views/404.php`.
-
-Contoh rute:
+Pusatkan pemilihan halaman di `index.php`. Array `$routes` menghubungkan nama rute dengan file yang diizinkan. Jika rute tidak ada di dalam daftar, router menampilkan halaman 404.
 
 ```php
 $routes = [
@@ -159,81 +148,108 @@ $routes = [
 ];
 ```
 
-**Slot screenshot:** `screenshots/08a-router-valid.png` — salah satu halaman berhasil diakses melalui rute.
+Nilai URL tidak digunakan langsung sebagai alamat file. Cara ini membatasi halaman yang dapat dimuat oleh router.
 
-**Slot screenshot:** `screenshots/08b-router-404.png` — URL rute yang tidak terdaftar menampilkan halaman 404.
+![Halaman dapat dibuka melalui router](screenshots/07a-router-valid.png)
 
-### G. Integrasi CRUD barang
+![Halaman 404 untuk rute yang tidak tersedia](screenshots/07b-router-404.png)
 
-Modul barang mempertahankan latihan CRUD database dari Praktikum 8 dan menghubungkannya ke struktur modular. Koneksi MySQLi dibuat sekali di `config/database.php`. File daftar, tambah, ubah, dan hapus berada di `modules/barang/`; form tambah/ubah menggunakan partial bersama. Query menggunakan prepared statement, validasi input dijalankan di server, dan operasi perubahan data memakai token CSRF.
+### 8. Memindahkan koneksi lama ke konfigurasi modular
 
-Daftar dan form barang memerlukan login. Kredensial demo lokal di `config/app.php`:
+Pindahkan pengaturan koneksi yang sudah digunakan di Praktikum 8 ke `config/app.php`. File `config/database.php` membuat koneksi MySQLi, sedangkan `config/bootstrap.php` memuat koneksi dan helper untuk digunakan oleh halaman.
 
-- Username: `admin`
-- Password: `lab9admin`
+Langkah ini hanya menata lokasi kode koneksi. Database dan tabel tidak dibuat ulang. Pertahankan pengaturan database yang sudah digunakan pada Praktikum 8.
 
-Ganti nilai demo sebelum aplikasi dipakai pada server lain.
+![Pengaturan koneksi terpisah dari file halaman](screenshots/08-koneksi-modular.png)
 
-**Slot screenshot:** `screenshots/09a-login.png` — form login aplikasi.
+### 9. Memindahkan CRUD Praktikum 8 ke modul barang
 
-**Slot screenshot:** `screenshots/09b-barang-list.png` — daftar barang dan pencarian/filter.
+Pindahkan file daftar, tambah, ubah, dan hapus dari Praktikum 8 ke `modules/barang/`. Hubungkan halaman tersebut ke router dan gunakan koneksi bersama dari bootstrap. Form tambah dan ubah menggunakan partial `views/partials/product-form.php`.
 
-**Slot screenshot:** `screenshots/09c-barang-tambah.png` — form tambah serta hasil data tersimpan.
+Perilaku CRUD dan isi database tetap mengikuti Praktikum 8. Fokus langkah ini adalah memisahkan file dan menggunakan komponen bersama, bukan mengulang pembuatan database atau penjelasan operasi CRUD.
 
-**Slot screenshot:** `screenshots/09d-barang-ubah.png` — form ubah dan data setelah diperbarui.
+![Daftar barang dimuat sebagai modul](screenshots/09a-modul-barang.png)
 
-**Slot screenshot:** `screenshots/09e-barang-hapus.png` — konfirmasi hapus dan hasil setelah penghapusan.
+![Form tambah dan ubah menggunakan partial bersama](screenshots/09b-form-modular.png)
 
-### H. Tantangan mandiri
+### 10. Menambahkan login dan pembatasan akses
 
-- **Menu aktif:** header menandai menu sesuai rute aktif, termasuk halaman di dalam `barang/*`.
-- **Pesan flash:** `flash_set()` menyimpan pesan status pada sesi dan `flash_take()` menampilkannya satu kali.
-- **Pembatasan akses:** rute CRUD memeriksa sesi sebelum modul dimuat. Logout menggunakan metode POST.
-- **URL rewrite:** `.htaccess` meneruskan URL ringkas ke router, misalnya `/barang/list`. Bentuk query string tetap dapat dipakai jika rewrite belum tersedia.
-- **Tampilan responsif:** stylesheet menyesuaikan navigasi, kartu, form, tabel, dan halaman untuk layar kecil.
+Halaman login berada di `modules/auth/login.php`. Router memeriksa sesi sebelum memuat daftar atau form barang. Jika pengguna belum login, aplikasi mengarahkannya ke halaman login.
 
-**Slot screenshot:** `screenshots/10a-menu-aktif-flash.png` — menu aktif dan pesan status sesudah aksi.
+Akun demo praktikum di `config/app.php` adalah `admin` dengan kata sandi `lab9admin`.
 
-**Slot screenshot:** `screenshots/10b-akses-login.png` — akses CRUD diarahkan ke login saat belum masuk.
+![Halaman login](screenshots/10a-login.png)
 
-**Slot screenshot:** `screenshots/10c-url-bersih.png` — halaman dibuka dengan URL ringkas.
+![Halaman barang meminta login sebelum dibuka](screenshots/10b-akses-login.png)
 
-**Slot screenshot:** `screenshots/10d-tampilan-mobile.png` — tampilan aplikasi pada lebar mobile.
+### 11. Mengerjakan tantangan mandiri
+
+Terapkan fitur tambahan berikut pada aplikasi modular.
+
+| Tantangan | Implementasi |
+|---|---|
+| Menu aktif | Header memberi penanda pada menu sesuai rute yang dibuka. |
+| Pesan status | `flash_set()` menyimpan pesan sesi dan `flash_take()` menampilkannya satu kali. |
+| Pembatasan akses | Router memastikan pengguna sudah login sebelum memuat modul barang. |
+| URL rewrite | `.htaccess` meneruskan URL ringkas ke router di `index.php`. |
+| Tampilan responsif | CSS menyesuaikan navigasi, kartu, tabel, dan form untuk layar kecil. |
+
+![Menu aktif dan pesan status](screenshots/11a-menu-flash.png)
+
+![Halaman menggunakan URL ringkas](screenshots/11b-url-rewrite.png)
+
+![Tampilan aplikasi pada layar mobile](screenshots/11c-tampilan-mobile.png)
+
+### 12. Memeriksa hasil praktikum
+
+1. Buka halaman Dashboard, Tentang, Kontak, dan Utilitas melalui router.
+2. Uji pemuatan file tersedia dan file hilang untuk `include` dan `require`.
+3. Periksa hasil function pada halaman Utilitas.
+4. Buka rute yang tidak terdaftar dan pastikan halaman 404 tampil.
+5. Buka halaman Barang dan pastikan modul Praktikum 8 dapat dimuat oleh router.
+6. Periksa menu aktif, pesan status, URL ringkas, header sticky, dan tampilan mobile.
+
+![Hasil pemeriksaan aplikasi modular](screenshots/12-hasil-pemeriksaan.png)
 
 ## Daftar Rute
 
-| URL ringkas           | Fungsi                              | Akses  |
-| --------------------- | ----------------------------------- | ------ |
-| `/`                   | Dashboard                           | Publik |
-| `/profil`             | Tentang aplikasi                    | Publik |
-| `/kontak`             | Form kontak dengan validasi email   | Publik |
-| `/functions`          | Contoh library dan latihan function | Publik |
-| `/latihan/include`    | Demo `include`                      | Publik |
-| `/latihan/require`    | Demo `require`                      | Publik |
-| `/auth/login`         | Login                               | Publik |
-| `/barang/list`        | Daftar barang                       | Login  |
-| `/barang/add`         | Tambah barang                       | Login  |
-| `/barang/edit?id=1`   | Ubah barang berdasar ID             | Login  |
-| `/barang/delete?id=1` | Konfirmasi/hapus barang             | Login  |
-| `/auth/logout`        | Keluar dari aplikasi melalui POST   | Login  |
+| URL | Fungsi | Akses |
+|---|---|---|
+| `/` | Dashboard inventaris | Publik |
+| `/profil` | Informasi aplikasi | Publik |
+| `/kontak` | Form kontak dan validasi email | Publik |
+| `/functions` | Library dan latihan function | Publik |
+| `/latihan/include` | Demo `include` | Publik |
+| `/latihan/require` | Demo `require` | Publik |
+| `/auth/login` | Login aplikasi | Publik |
+| `/barang/list` | Daftar barang | Login |
+| `/barang/add` | Tambah barang | Login |
+| `/barang/edit?id=1` | Ubah barang berdasarkan ID | Login |
+| `/barang/delete?id=1` | Konfirmasi dan hapus barang | Login |
+| `/auth/logout` | Keluar dari aplikasi | Login |
 
-Jika rewrite belum aktif, router juga menerima query seperti `index.php?page=profil` dan `index.php?page=barang/list`.
+Jika URL rewrite belum aktif, router dapat dipanggil menggunakan bentuk `index.php?page=profil`.
 
-## Pemeriksaan Hasil
+## Kendala dan Solusi
 
-1. Impor `database.sql`, buka Dashboard, lalu navigasikan halaman Tentang, Kontak, dan Utilitas.
-2. Coba kedua demo file tersedia dan file hilang untuk `include` dan `require`.
-3. Coba contoh function pada Utilitas, termasuk email valid dan tidak valid.
-4. Buka alamat acak untuk memastikan tampilan 404 digunakan.
-5. Buka rute barang saat logout, lalu login dan jalankan alur tambah, ubah, serta hapus.
-6. Periksa pesan status, menu aktif, URL ringkas, header sticky, dan tampilan di layar mobile.
+| Kendala | Solusi |
+|---|---|
+| Koneksi aplikasi gagal | Periksa pengaturan koneksi yang digunakan pada Praktikum 8 di `config/app.php`. |
+| URL ringkas tidak terbuka | Pastikan `mod_rewrite` aktif, `.htaccess` diizinkan, dan `RewriteBase` sesuai nama folder. |
+| Function terdefinisi lebih dari sekali | Muat library dengan `require_once` dari bootstrap. |
+| Halaman Barang kembali ke Login | Login kembali karena sesi mungkin sudah berakhir. |
 
-## Kendala Umum
+## Pemetaan Materi dan Rubrik
 
-| Kendala                             | Solusi                                                                     |
-| ----------------------------------- | -------------------------------------------------------------------------- |
-| Koneksi database gagal              | Pastikan MySQL hidup, impor `database.sql`, lalu periksa `config/app.php`. |
-| URL ringkas menghasilkan 404 Apache | Aktifkan `mod_rewrite`, izinkan `.htaccess`, dan periksa `RewriteBase`.    |
-| Function dideklarasikan berulang    | Pastikan bootstrap memakai `require_once` untuk library.                   |
-| Rute barang kembali ke Login        | Masuk melalui `/auth/login`; sesi mungkin belum ada atau sudah berakhir.   |
-| Gambar tidak dapat diunggah         | Gunakan JPG, PNG, atau WebP dengan ukuran maksimal 2 MB.                   |
+| Materi atau aspek | Bagian project |
+|---|---|
+| Pemuatan file | `modules/latihan/` dan `config/bootstrap.php` |
+| Template halaman | `views/header.php` dan `views/footer.php` |
+| Library function | `helpers/functions.php` dan `views/functions-demo.php` |
+| Routing dan 404 | `index.php` dan `views/404.php` |
+| Struktur modular | Folder `config`, `helpers`, `views`, dan `modules` |
+| Integrasi CRUD | `modules/barang/` dan `config/database.php` |
+| Tantangan mandiri | Navigasi aktif, pesan status, login, rewrite, dan CSS responsif |
+| Dokumentasi | README, screenshot langkah, dan laporan praktikum |
+
+Screenshot pada tautan di atas akan ditambahkan setelah gambar aplikasi diambil. Laporan praktikum disusun setelah screenshot tersedia.
