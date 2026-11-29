@@ -6,10 +6,6 @@
 **Mata Kuliah:** Pemrograman Web  
 **Dosen:** Agung Nugroho S.Kom, M.Kom
 
-## Prasyarat
-
-Praktikum ini melanjutkan project Praktikum 8. Persiapan XAMPP, database `latihan1`, tabel `data_barang`, dan data awal mengikuti README Praktikum 8. Langkah tersebut tidak diulang di sini. Gunakan database dan data barang yang sudah disiapkan sebelumnya.
-
 ## Tujuan Praktikum
 
 1. Memahami pemanggilan file menggunakan `include`, `require`, dan `require_once`.
@@ -106,12 +102,12 @@ Navigasi utama berisi Dashboard, Barang, Utilitas, Tentang, dan Kontak. Header m
 
 Pindahkan function umum ke `helpers/functions.php`. Muat library dari `config/bootstrap.php` menggunakan `require_once` agar definisinya hanya dimuat sekali.
 
-| Function | Kegunaan | Contoh |
-|---|---|---|
-| `formatRupiah($angka)` | Menampilkan angka dalam format Rupiah | `formatRupiah(150000)` menghasilkan `Rp 150.000` |
-| `hitungDiskon($harga, $persen)` | Menghitung nilai diskon | Diskon 15 persen dari 200000 adalah 30000 |
-| `validasiEmail($email)` | Memeriksa format alamat email | Menghasilkan nilai benar atau salah |
-| `ringkasTeks($teks, $batas)` | Membatasi panjang teks | Teks panjang dipotong sesuai batas |
+| Function                        | Kegunaan                              | Contoh                                           |
+| ------------------------------- | ------------------------------------- | ------------------------------------------------ |
+| `formatRupiah($angka)`          | Menampilkan angka dalam format Rupiah | `formatRupiah(150000)` menghasilkan `Rp 150.000` |
+| `hitungDiskon($harga, $persen)` | Menghitung nilai diskon               | Diskon 15 persen dari 200000 adalah 30000        |
+| `validasiEmail($email)`         | Memeriksa format alamat email         | Menghasilkan nilai benar atau salah              |
+| `ringkasTeks($teks, $batas)`    | Membatasi panjang teks                | Teks panjang dipotong sesuai batas               |
 
 ![Library function pada halaman Utilitas](screenshots/05a-library-function.png)
 
@@ -186,13 +182,13 @@ Akun demo praktikum di `config/app.php` adalah `admin` dengan kata sandi `lab9ad
 
 Terapkan fitur tambahan berikut pada aplikasi modular.
 
-| Tantangan | Implementasi |
-|---|---|
-| Menu aktif | Header memberi penanda pada menu sesuai rute yang dibuka. |
-| Pesan status | `flash_set()` menyimpan pesan sesi dan `flash_take()` menampilkannya satu kali. |
-| Pembatasan akses | Router memastikan pengguna sudah login sebelum memuat modul barang. |
-| URL rewrite | `.htaccess` meneruskan URL ringkas ke router di `index.php`. |
-| Tampilan responsif | CSS menyesuaikan navigasi, kartu, tabel, dan form untuk layar kecil. |
+| Tantangan          | Implementasi                                                                    |
+| ------------------ | ------------------------------------------------------------------------------- |
+| Menu aktif         | Header memberi penanda pada menu sesuai rute yang dibuka.                       |
+| Pesan status       | `flash_set()` menyimpan pesan sesi dan `flash_take()` menampilkannya satu kali. |
+| Pembatasan akses   | Router memastikan pengguna sudah login sebelum memuat modul barang.             |
+| URL rewrite        | `.htaccess` meneruskan URL ringkas ke router di `index.php`.                    |
+| Tampilan responsif | CSS menyesuaikan navigasi, kartu, tabel, dan form untuk layar kecil.            |
 
 ![Menu aktif dan pesan status](screenshots/11a-menu-flash.png)
 
@@ -213,43 +209,28 @@ Terapkan fitur tambahan berikut pada aplikasi modular.
 
 ## Daftar Rute
 
-| URL | Fungsi | Akses |
-|---|---|---|
-| `/` | Dashboard inventaris | Publik |
-| `/profil` | Informasi aplikasi | Publik |
-| `/kontak` | Form kontak dan validasi email | Publik |
-| `/functions` | Library dan latihan function | Publik |
-| `/latihan/include` | Demo `include` | Publik |
-| `/latihan/require` | Demo `require` | Publik |
-| `/auth/login` | Login aplikasi | Publik |
-| `/barang/list` | Daftar barang | Login |
-| `/barang/add` | Tambah barang | Login |
-| `/barang/edit?id=1` | Ubah barang berdasarkan ID | Login |
-| `/barang/delete?id=1` | Konfirmasi dan hapus barang | Login |
-| `/auth/logout` | Keluar dari aplikasi | Login |
+| URL                   | Fungsi                         | Akses  |
+| --------------------- | ------------------------------ | ------ |
+| `/`                   | Dashboard inventaris           | Publik |
+| `/profil`             | Informasi aplikasi             | Publik |
+| `/kontak`             | Form kontak dan validasi email | Publik |
+| `/functions`          | Library dan latihan function   | Publik |
+| `/latihan/include`    | Demo `include`                 | Publik |
+| `/latihan/require`    | Demo `require`                 | Publik |
+| `/auth/login`         | Login aplikasi                 | Publik |
+| `/barang/list`        | Daftar barang                  | Login  |
+| `/barang/add`         | Tambah barang                  | Login  |
+| `/barang/edit?id=1`   | Ubah barang berdasarkan ID     | Login  |
+| `/barang/delete?id=1` | Konfirmasi dan hapus barang    | Login  |
+| `/auth/logout`        | Keluar dari aplikasi           | Login  |
 
 Jika URL rewrite belum aktif, router dapat dipanggil menggunakan bentuk `index.php?page=profil`.
 
 ## Kendala dan Solusi
 
-| Kendala | Solusi |
-|---|---|
-| Koneksi aplikasi gagal | Periksa pengaturan koneksi yang digunakan pada Praktikum 8 di `config/app.php`. |
-| URL ringkas tidak terbuka | Pastikan `mod_rewrite` aktif, `.htaccess` diizinkan, dan `RewriteBase` sesuai nama folder. |
-| Function terdefinisi lebih dari sekali | Muat library dengan `require_once` dari bootstrap. |
-| Halaman Barang kembali ke Login | Login kembali karena sesi mungkin sudah berakhir. |
-
-## Pemetaan Materi dan Rubrik
-
-| Materi atau aspek | Bagian project |
-|---|---|
-| Pemuatan file | `modules/latihan/` dan `config/bootstrap.php` |
-| Template halaman | `views/header.php` dan `views/footer.php` |
-| Library function | `helpers/functions.php` dan `views/functions-demo.php` |
-| Routing dan 404 | `index.php` dan `views/404.php` |
-| Struktur modular | Folder `config`, `helpers`, `views`, dan `modules` |
-| Integrasi CRUD | `modules/barang/` dan `config/database.php` |
-| Tantangan mandiri | Navigasi aktif, pesan status, login, rewrite, dan CSS responsif |
-| Dokumentasi | README, screenshot langkah, dan laporan praktikum |
-
-Screenshot pada tautan di atas akan ditambahkan setelah gambar aplikasi diambil. Laporan praktikum disusun setelah screenshot tersedia.
+| Kendala                                | Solusi                                                                                     |
+| -------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Koneksi aplikasi gagal                 | Periksa pengaturan koneksi yang digunakan pada Praktikum 8 di `config/app.php`.            |
+| URL ringkas tidak terbuka              | Pastikan `mod_rewrite` aktif, `.htaccess` diizinkan, dan `RewriteBase` sesuai nama folder. |
+| Function terdefinisi lebih dari sekali | Muat library dengan `require_once` dari bootstrap.                                         |
+| Halaman Barang kembali ke Login        | Login kembali karena sesi mungkin sudah berakhir.                                          |
