@@ -196,17 +196,6 @@ Terapkan fitur tambahan berikut pada aplikasi modular.
 
 ![Tampilan aplikasi pada layar mobile](screenshots/11c-tampilan-mobile.png)
 
-### 12. Memeriksa hasil praktikum
-
-1. Buka halaman Dashboard, Tentang, Kontak, dan Utilitas melalui router.
-2. Uji pemuatan file tersedia dan file hilang untuk `include` dan `require`.
-3. Periksa hasil function pada halaman Utilitas.
-4. Buka rute yang tidak terdaftar dan pastikan halaman 404 tampil.
-5. Buka halaman Barang dan pastikan modul Praktikum 8 dapat dimuat oleh router.
-6. Periksa menu aktif, pesan status, URL ringkas, header sticky, dan tampilan mobile.
-
-![Hasil pemeriksaan aplikasi modular](screenshots/12-hasil-pemeriksaan.png)
-
 ## Daftar Rute
 
 | URL                   | Fungsi                         | Akses  |
